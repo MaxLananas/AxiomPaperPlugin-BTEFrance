@@ -77,6 +77,12 @@ public class AxiomPaper extends JavaPlugin implements Listener {
 
     public static AxiomPaper PLUGIN; // tsk tsk tsk
 
+    private static final EnumSet<AxiomPermission> PALETTE_CLIENT_PERMISSIONS = EnumSet.of(
+        AxiomPermission.CHUNK_REQUEST,
+        AxiomPermission.CHUNK_REQUESTBLOCKENTITY,
+        AxiomPermission.PLAYER_BYPASS_MOVEMENT_RESTRICTIONS
+    );
+
     private final Set<UUID> activeAxiomPlayers = new HashSet<>();
     private final Set<UUID> paletteOnlyAxiomPlayers = new HashSet<>();
     private final Set<UUID> sentDisableReasonPlayers = new HashSet<>();
@@ -775,7 +781,8 @@ public class AxiomPaper extends JavaPlugin implements Listener {
     private Restrictions calculateRestrictions(Player player) {
         if (this.paletteOnlyAxiomPlayers.contains(player.getUniqueId())) {
             Restrictions restrictions = new Restrictions();
-            restrictions.allowedPermissions = EnumSet.of(AxiomPermission.ALL);
+            restrictions.allowedPermissions = EnumSet.copyOf(PALETTE_CLIENT_PERMISSIONS);
+            restrictions.deniedPermissions = EnumSet.complementOf(PALETTE_CLIENT_PERMISSIONS);
             restrictions.infiniteReachLimit = this.infiniteReachLimit;
             restrictions.bounds = Set.of(new PlotSquaredIntegration.PlotBox(BlockPos.ZERO, BlockPos.ZERO));
             return restrictions;
