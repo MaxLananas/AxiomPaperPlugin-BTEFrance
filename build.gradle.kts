@@ -7,7 +7,7 @@ plugins {
     alias(libs.plugins.shadow)
 }
 
-var modVersion = "6.0.1"
+var modVersion = "6.0.2"
 
 group = "com.moulberry.axiom"
 version = "${modVersion}+26.3"
